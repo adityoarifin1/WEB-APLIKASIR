@@ -1,0 +1,209 @@
+/* --- assets/style.css --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary: #1abc9c;
+    --secondary: #16a085;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+}
+
+body, html { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; background: #f4f7f6; height: 100%; color: #333; }
+
+/* LAYOUT UTAMA */
+.app-container { display: flex; min-height: 100vh; }
+/* Khusus halaman transaksi supaya tidak scroll double */
+.app-container.transaksi-mode { height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+.sidebar { width: 250px; background-color: var(--dark); color: white; display: flex; flex-direction: column; position: fixed; height: 100%; top: 0; left: 0; z-index: 100; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+.sidebar-header { padding: 25px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-header h2 { margin: 0; font-size: 1.5rem; letter-spacing: 1px; color: var(--primary); }
+.sidebar nav { padding: 20px; flex: 1; }
+.sidebar nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar nav li { margin-bottom: 8px; }
+.sidebar nav a { display: flex; align-items: center; padding: 12px 15px; color: #bdc3c7; text-decoration: none; border-radius: 8px; transition: 0.3s; font-weight: 500; }
+.sidebar nav a:hover, .sidebar nav a.active { background-color: var(--primary); color: white; box-shadow: 0 4px 10px rgba(26, 188, 156, 0.2); }
+
+/* MAIN WRAPPER */
+.main-wrapper { margin-left: 250px; flex: 1; display: flex; flex-direction: column; width: calc(100% - 250px); }
+/* Wrapper khusus transaksi */
+.transaksi-mode .main-wrapper { min-width: 0; }
+
+/* HEADER ATAS */
+.top-header { background: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 99; }
+.user-welcome { font-size: 0.95rem; color: var(--dark); }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.time-display { font-size: 0.9rem; color: #7f8c8d; background: #f8f9fa; padding: 5px 12px; border-radius: 5px; border: 1px solid #eee; }
+.btn-logout { background: var(--danger); color: white; text-decoration: none; padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; transition: 0.3s; box-shadow: 0 2px 5px rgba(231, 76, 60, 0.3); }
+.btn-logout:hover { background: #c0392b; transform: translateY(-2px); }
+
+/* KONTEN AREA */
+.content { padding: 30px; flex: 1; overflow-y: auto; }
+.page-title { margin-bottom: 25px; color: var(--dark); font-weight: 700; border-left: 5px solid var(--primary); padding-left: 15px; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 20px; color: #95a5a6; font-size: 0.85rem; background: #f4f7f6; }
+
+/* KOMPONEN UMUM (Card, Table, Form) */
+.card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.btn-save { background-color: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-save:hover { background-color: var(--secondary); transform: translateY(-2px); }
+
+/* Table Style */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: #f9f9f9; color: var(--dark); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+tr:hover { background-color: #f1f1f1; }
+.badge { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.badge-success { background: #d4edda; color: #155724; }
+
+/* WIDGET DASHBOARD */
+.dashboard-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.widget { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid transparent; transition: 0.3s; }
+.widget:hover { transform: translateY(-5px); }
+.widget h3 { margin: 0 0 5px 0; font-size: 1rem; color: #7f8c8d; }
+.widget .value { font-size: 1.8rem; font-weight: 700; color: var(--dark); margin: 0; }
+.widget-icon { width: 50px; opacity: 0.8; }
+.w-blue { border-bottom-color: #3498db; } .w-blue .value { color: #3498db; }
+.w-green { border-bottom-color: #2ecc71; } .w-green .value { color: #2ecc71; }
+.w-orange { border-bottom-color: #f39c12; } .w-orange .value { color: #f39c12; }
+
+/* KHUSUS HALAMAN TRANSAKSI */
+.transaksi-container { flex: 1; display: flex; gap: 20px; height: 100%; overflow: hidden; }
+.product-area { flex: 2; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding-right: 5px; align-content: start; }
+.product-card { background: white; border-radius: 10px; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s; border-top: 3px solid var(--primary); }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.product-card img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 10px; }
+.cart-area { flex: 1; background: white; border-radius: 12px; display: flex; flex-direction: column; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 400px; }
+.cart-items { flex-grow: 1; overflow-y: auto; margin-bottom: 15px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #eee; font-size: 0.9rem; }
+.btn-qty { background: #ecf0f1; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; }
+.btn-pay { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999; }
+.modal-content { background: white; padding: 30px; border-radius: 12px; text-align: center; width: 300px; animation: popUp 0.3s ease; }
+@keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+
+/* Wrapper untuk menengahkan halaman Auth */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f7f6 0%, #e8f0ee 100%);
+    margin: 0;
+}
+
+.auth-container {
+    background-color: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    width: 100%;
+    max-width: 400px; /* Lebar maksimal kartu */
+    border-top: 5px solid var(--primary); /* Menggunakan variabel warna dari atas */
+    animation: fadeInCard 0.8s ease-out;
+    position: relative;
+}
+
+/* Judul Halaman Auth */
+.auth-title {
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Styling Form Auth */
+.auth-form-group {
+    margin-bottom: 1.25rem;
+    position: relative; /* Untuk posisi tombol mata password */
+}
+
+.auth-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.auth-form-group input, 
+.auth-form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; /* Agar padding tidak melebarkan input */
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.auth-form-group input:focus, 
+.auth-form-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(26, 188, 156, 0.2);
+}
+
+/* Tombol Utama Auth */
+.btn-auth {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(26, 188, 156, 0.3);
+}
+
+.btn-auth:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* Link Login/Register di bawah tombol */
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Tombol Mata (Show/Hide Password) */
+.password-toggle-icon {
+    position: absolute;
+    right: 15px;
+    top: 42px; /* Disesuaikan dengan tinggi label + padding input */
+    cursor: pointer;
+    color: #95a5a6;
+    font-size: 0.9rem;
+}
+.password-toggle-icon:hover {
+    color: var(--primary);
+}
+
+/* Animasi Masuk */
+@keyframes fadeInCard {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
